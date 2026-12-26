@@ -659,6 +659,22 @@
         audio.addEventListener('ended', () => {
             nextTrack();
         });
+        function stopMusicOnLeave() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                document.getElementById('trackInfo').textContent = 'Музыка: пауза';
+                document.getElementById('musicTag').textContent = 'Букет • Включить пластинку';
+                document.getElementById('nextTrackBtn').style.display = 'none';
+                clearInterval(noteTimer);
+                noteTimer = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopMusicOnLeave();
+        });
+        window.addEventListener('pagehide', stopMusicOnLeave);
 
         function tryNextExt(img, baseName) {
             const exts = ['.jpeg', '.png', '.webp', '.JPG', '.JPEG'];
