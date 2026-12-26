@@ -279,11 +279,11 @@
                 <!-- Диван со спящим котиком справа -->
                 <div class="hotspot" style="left: 79%; top: 55%; width: 21%; height: 45%;" onclick="openBooking('Тематическое ретро СССР')">
                     <span class="tag-pill tag-right">Диван • Записаться</span>
-                </div>
-
+                             </div>
+            </div>
 
             <div class="stage-footer">
-                <span id="statusText">Нажмите на сервант слева, чтобы достать фотоальбом, или на букет цветов для музыки.</span>
+                <span id="statusText">Нажмите на книжный шкаф слева, чтобы достать фотоальбом, или на проигрыватель для музыки.</span>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <span class="radio-status" id="trackInfo">Музыка: выключена</span>
                     <button class="btn-luxe" id="nextTrackBtn" onclick="nextTrack()" style="display: none; padding: 5px 12px; font-size: 9px;">Следующая ⏭</button>
@@ -291,6 +291,7 @@
             </div>
         </div>
     </section>
+
 
     <div class="pillars-strip">
         <div class="container pillars-grid">
@@ -633,7 +634,7 @@
                 isPlaying = true;
                 currentTrack = num;
                 trackLabel.textContent = title;
-                tag.textContent = 'Букет • Выключить музыку';
+               tag.textContent = 'Проигрыватель • Выключить музыку';
                 nextBtn.style.display = 'inline-block';
                 setStatus(`Сейчас играет: ${title}`);
                 if (!noteTimer) noteTimer = setInterval(spawnNote, 850);
@@ -657,7 +658,7 @@
                 audio.pause();
                 isPlaying = false;
                 trackLabel.textContent = 'Музыка: пауза';
-                tag.textContent = 'Букет • Включить пластинку';
+               tag.textContent = 'Проигрыватель • Включить пластинку';
                 nextBtn.style.display = 'none';
                 setStatus('Пластинка поставлена на паузу.');
                 clearInterval(noteTimer);
@@ -678,7 +679,9 @@
                 audio.pause();
                 isPlaying = false;
                 document.getElementById('trackInfo').textContent = 'Музыка: пауза';
-                document.getElementById('musicTag').textContent = 'Букет • Включить пластинку';
+                2. 
+	• document.getElementById('musicTag').textContent = 'Проигрыватель • Включить пластинку';
+
                 document.getElementById('nextTrackBtn').style.display = 'none';
                 clearInterval(noteTimer);
                 noteTimer = null;
