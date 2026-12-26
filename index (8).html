@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юлия Сыровая — Фотограф в Воронеже</title>
+    <script>
+        const f = document.createElement('link');
+        f.rel = 'stylesheet';
+        f.href = 'https://' + 'https://googleapis.com';
+        document.head.appendChild(f);
+    </script>
+    <style>
+
+
+        :root {
+            --bg-dark: #0e0e0e;
+            --bg-card: #161616;
+            --bg-light: #faf8f5;
+            --text-light: #f4f4f4;
+            --text-muted: #9a9a9a;
+            --text-dark: #1a1a1a;
+            --gold: #c69c6d;
+            --gold-hover: #dcb384;
+            --border-dark: rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 0 32px; }
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-dark);
+            position: sticky;
+            top: 0;
+            background: rgba(14, 14, 14, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo-wrap { display: flex; align-items: center; gap: 15px; text-decoration: none; color: var(--text-light); }
+        .viewfinder-icon {
+            width: 30px; height: 22px; border: 1px solid var(--gold);
+            position: relative; display: flex; align-items: center; justify-content: center;
+        }
+        .viewfinder-icon::after { content: '+'; color: var(--gold); font-size: 12px; font-weight: 200; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .name {
+            font-family: 'Cormorant', Georgia, serif;
+            font-size: 24px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            line-height: 1;
+            color: #f7f1e5;
+        }
+        .logo-text .role {
+            font-size: 8px;
+            font-weight: 300;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 5px;
+        }
+        .nav-menu { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+        .nav-menu a {
+            color: var(--text-muted); text-decoration: none;
+            font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 300;
+            letter-spacing: 2.2px; text-transform: uppercase; transition: color 0.25s ease;
+        }
+        .nav-menu a:hover { color: var(--gold); }
+        .btn-luxe {
+            background: transparent; color: var(--text-light); border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 22px; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 400;
+            letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-luxe:hover { border-color: var(--gold); background: var(--gold); color: #0e0e0e; }
+        .btn-accent {
+            background: var(--gold); color: #0e0e0e; border: 1px solid var(--gold);
+            padding: 12px 26px; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500;
+            letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-accent:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+        .hero-section { padding: 40px 0 30px 0; }
+        .hero-header { text-align: center; max-width: 820px; margin: 0 auto 24px auto; }
+        .hero-kicker { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+        .hero-title { font-family: 'Cormorant', Georgia, serif; font-size: clamp(36px, 4.8vw, 58px); font-weight: 300; line-height: 1.08; margin-bottom: 14px; }
+        .hero-desc { font-size: 13px; color: var(--text-muted); letter-spacing: 0.5px; }
+        .room-guide-bar {
+            display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap;
+            margin: 0 auto 18px auto; padding: 9px 20px; max-width: 860px;
+            background: rgba(22, 22, 22, 0.85); border: 1px solid rgba(198, 156, 109, 0.35);
+            font-size: 11px; letter-spacing: 1.2px; color: #e8dcc8; text-align: center;
+        }
+        .room-guide-bar span { color: var(--gold); text-transform: uppercase; font-size: 10px; letter-spacing: 2px; font-weight: 500; }
+        .stage-wrapper {
+            position: relative; width: 100%; aspect-ratio: 16 / 9; background: #080808;
+            border: 1px solid var(--border-dark); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85); overflow: hidden;
+        }
+        canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+        .stage-vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.7); z-index: 4; }
+        .hotspot, .bouquet-zone, .lamp-zone, .album-photo-spot {
+            position: absolute; cursor: pointer; border: 1px solid transparent; transition: all 0.25s ease;
+        }
+        .hotspot { z-index: 6; }
+        .bouquet-zone { left: 15%; top: 56%; width: 17%; height: 28%; z-index: 8; }
+        .lamp-zone { left: 89%; top: 31%; width: 10%; height: 22%; z-index: 9; }
+        .hotspot:hover, .bouquet-zone:hover, .lamp-zone:hover, .album-photo-spot:hover {
+            border-color: rgba(198, 156, 109, 0.85);
+            background: radial-gradient(circle, rgba(198, 156, 109, 0.18) 0%, transparent 75%);
+            box-shadow: 0 0 16px rgba(198, 156, 109, 0.35);
+        }
+        .tag-pill {
+            position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+            background: rgba(14, 14, 14, 0.95); color: var(--text-light); border: 1px solid var(--gold);
+            padding: 5px 11px; font-size: 9px; letter-spacing: 1.3px; text-transform: uppercase;
+            white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 20;
+        }
+        .tag-pill.tag-left { left: 8px; top: 12px; transform: none; }
+        .tag-pill.tag-right { left: auto; right: 8px; top: -34px; transform: none; }
+        .hotspot:hover .tag-pill, .bouquet-zone:hover .tag-pill, .lamp-zone:hover .tag-pill, .album-photo-spot:hover .tag-pill { opacity: 1; }
+        .lamp-glow {
+            position: absolute; left: 68%; top: 8%; width: 34%; height: 75%;
+            pointer-events: none; z-index: 5; opacity: 0; transition: opacity 0.45s ease;
+            background: radial-gradient(
+                circle at 75% 42%,
+                rgba(255, 225, 110, 0.92) 0%,
+                rgba(255, 185, 45, 0.58) 22%,
+                rgba(245, 145, 20, 0.25) 48%,
+                rgba(245, 130, 10, 0) 75%
+            );
+            mix-blend-mode: hard-light;
+        }
+        .lamp-glow.on { opacity: 1; animation: warmFlicker 3.2s infinite alternate ease-in-out; }
+        @keyframes warmFlicker { 0% { transform: scale(1); opacity: 0.92; } 100% { transform: scale(1.04); opacity: 1; } }
+        .note-particle { position: absolute; color: var(--gold); font-size: 16px; pointer-events: none; animation: noteUp 2.4s ease-out forwards; }
+        @keyframes noteUp { 0% { transform: translateY(0) scale(0.9); opacity: 1; } 100% { transform: translateY(-48px) translateX(14px) scale(1.2); opacity: 0; } }
+        .stage-footer {
+            display: flex; justify-content: space-between; align-items: center; padding: 14px 22px;
+            background: var(--bg-card); border: 1px solid var(--border-dark); border-top: none;
+            font-size: 12px; color: var(--text-muted); flex-wrap: wrap; gap: 12px;
+        }
+        .radio-status { color: var(--gold); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+
+        .album-modal-box {
+            width: 100%; max-width: 820px; background: var(--bg-card); border: 1px solid var(--gold);
+            padding: 24px; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.95);
+            animation: albumPop 0.35s ease-out;
+        }
+        @keyframes albumPop { 0% { transform: scale(0.94) translateY(12px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .album-canvas-wrap {
+            position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0c0c0c;
+            border: 1px solid var(--border-dark); margin-top: 14px; overflow: hidden;
+        }
+        .pillars-strip { border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); background: #121212; padding: 22px 0; margin-top: 30px; }
+        .pillars-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; }
+        .pillar-item { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); display: flex; align-items: center; gap: 10px; }
+        .pillar-item::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+        .about-editorial { background: var(--bg-light); color: var(--text-dark); padding: 90px 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto; }
+        .about-photo-box { position: relative; background: #eae5dc; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); }
+        .about-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .about-copy { text-align: center; padding: 0 16px; }
+        .about-copy .eyebrow { font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; color: #7a6a58; margin-bottom: 24px; }
+        .about-copy p { font-family: 'Cormorant', Georgia, serif; font-size: 21px; line-height: 1.7; color: #2b2b2b; margin-bottom: 18px; }
+        .services-section { padding: 90px 0; }
+        .section-heading { text-align: center; margin-bottom: 56px; }
+        .section-heading .eyebrow { font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+        .section-heading h2 { font-family: 'Cormorant', Georgia, serif; font-size: clamp(32px, 4vw, 48px); font-weight: 300; letter-spacing: 1.5px; }
+        .service-list { display: flex; flex-direction: column; gap: 16px; }
+        .service-row {
+            background: var(--bg-card); border: 1px solid var(--border-dark); padding: 28px 36px;
+            display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 24px; transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .service-row:hover { border-color: var(--gold); transform: translateX(4px); }
+        .service-num { font-family: 'Cormorant', Georgia, serif; font-size: 46px; font-weight: 300; color: rgba(255, 255, 255, 0.22); line-height: 1; }
+        .service-info h3 { font-size: 15px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; color: var(--text-light); }
+        .service-info p { font-size: 13px; color: var(--text-muted); max-width: 680px; }
+        .portfolio-section { padding: 40px 0 90px 0; }
+        .filter-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+        .filter-tabs .btn-luxe { padding: 9px 18px; }
+        .filter-tabs .btn-luxe.active { background: var(--gold); border-color: var(--gold); color: #0e0e0e; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .gallery-item { background: var(--bg-card); border: 1px solid var(--border-dark); padding: 14px; transition: border-color 0.3s ease; }
+        .gallery-item:hover { border-color: var(--gold); }
+        .gallery-thumb { width: 100%; aspect-ratio: 4 / 5; background: #121212; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; margin-bottom: 14px; overflow: hidden; }
+        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-item h4 { font-family: 'Cormorant', Georgia, serif; font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+        .gallery-item span { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(6px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { width: 100%; max-width: 540px; background: var(--bg-card); border: 1px solid var(--border-dark); padding: 36px; position: relative; }
+        .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; z-index: 25; }
+        .luxe-form { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+        .luxe-form input, .luxe-form select, .luxe-form textarea { background: var(--bg-dark); border: 1px solid var(--border-dark); color: var(--text-light); padding: 13px 15px; font-family: 'Montserrat', sans-serif; font-size: 13px; outline: none; }
+        .luxe-form input:focus, .luxe-form select:focus, .luxe-form textarea:focus { border-color: var(--gold); }
+        @media (max-width: 860px) {
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .service-row { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+            .service-num { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo-wrap">
+                <div class="viewfinder-icon"></div>
+                <div class="logo-text">
+                    <span class="name">Юлия Сыровая</span>
+                    <span class="role">Photography • Воронеж</span>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="#about">Обо мне</a>
+                <a href="#services">Услуги</a>
+                <a href="#portfolio">Портфолио</a>
+                <button class="btn-luxe" onclick="openBooking('Современная портретная съёмка')">Записаться</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-header">
+                <div class="hero-kicker">Воронеж • Только естественный мягкий свет</div>
+                <h1 class="hero-title">Истории, которые хочется пересматривать</h1>
+                <p class="hero-desc">Современные и винтажные съёмки в стиле СССР, портреты, беременность, крещение, детские истории и кадры на плёнку. Без студийных вспышек — только живой, мягкий натуральный свет.</p>
+            </div>
+
+            <div class="room-guide-bar">
+                <span>Интерактивная комната:</span>
+                Наводите курсор и нажимайте на предметы — достаньте альбом из серванта, включите пластинку на букете или зажгите светильник
+            </div>
+
+            <div class="stage-wrapper">
+                <canvas id="sceneCanvas" width="360" height="202"></canvas>
+                <div class="stage-vignette"></div>
+                <div class="lamp-glow" id="lampGlow"></div>
+
+                <!-- Сервант слева -->
+                <div class="hotspot" style="left: 0%; top: 6%; width: 12%; height: 80%;" onclick="openVintageAlbum()">
+                    <span class="tag-pill tag-left">Сервант • Фотоальбом</span>
+                </div>
+                <!-- Портрет в рамке -->
+                <div class="hotspot" style="left: 12%; top: 18%; width: 10%; height: 23%;" onclick="location.href='#about'">
+                    <span class="tag-pill">Портрет • Обо мне</span>
+                </div>
+                <!-- Букет роз -->
+                <div class="bouquet-zone" id="bouquetBox" onclick="toggleMusic()">
+                    <span class="tag-pill" id="musicTag">Букет • Включить пластинку</span>
+                </div>
+                <!-- Стол со скатертью -->
+                <div class="hotspot" style="left: 2%; top: 75%; width: 42%; height: 25%;" onclick="openVintageAlbum()">
+                    <span class="tag-pill">Стол • Открыть альбом</span>
+                </div>
+                <!-- Светильник справа -->
+                <div class="lamp-zone" onclick="toggleLamp()">
+                    <span class="tag-pill tag-right" id="lampTag">Светильник • Тёплый свет</span>
+                </div>
+                <!-- Диван справа -->
+                <div class="hotspot" style="left: 76%; top: 64%; width: 24%; height: 36%;" onclick="openBooking('Тематическое ретро СССР')">
+                    <span class="tag-pill tag-right">Диван • Записаться</span>
+                </div>
+            </div>
+
+            <div class="stage-footer">
+                <span id="statusText">Нажмите на сервант слева, чтобы достать фотоальбом, или на букет цветов для музыки.</span>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span class="radio-status" id="trackInfo">Музыка: выключена</span>
+                    <button class="btn-luxe" id="nextTrackBtn" onclick="nextTrack()" style="display: none; padding: 5px 12px; font-size: 9px;">Следующая ⏭</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pillars-strip">
+        <div class="container pillars-grid">
+            <div class="pillar-item">Только натуральный мягкий свет</div>
+            <div class="pillar-item">Без студий с искусственным светом</div>
+            <div class="pillar-item">Современная съёмка и ретро СССР</div>
+            <div class="pillar-item">Цифра и настоящая фотоплёнка</div>
+        </div>
+    </div>
+    <section class="about-editorial" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-photo-box">
+                    <img src="about.jpg" alt="Юлия Сыровая — фотограф" onerror="tryNextExt(this, 'about')">
+                </div>
+                <div class="about-copy">
+                    <div class="eyebrow">О фотографе • Воронеж</div>
+                    <p>Привет! Меня зовут Юлия Сыровая, я — человек, искренне любящий фотографию, из Воронежа. Я снимаю как нежные, современные истории, так и стилизованные кадры в духе советского ретро, а также работаю с настоящей фотоплёнкой.</p>
+                    <p>Мой главный принцип — <strong>никаких студий с искусственным светом и жёсткими вспышками</strong>. Я работаю исключительно с натуральным, естественным мягким светом: на природе в золотой час, в уютных интерьерах у окна или в тихой атмосфере храма во время крещения.</p>
+                    <p>Только живой свет позволяет сохранить естественный оттенок кожи, объём и настоящее тепло момента. Я помогу подобрать локацию в Воронеже и подскажу, как чувствовать себя свободно перед камерой.</p>
+                    <div style="margin-top: 28px;">
+                        <button class="btn-accent" onclick="openBooking('Консультация по съёмке')">Обсудить съёмку</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Форматы фотосессий • Естественный свет</div>
+                <h2>Направления съёмок</h2>
+            </div>
+
+            <div class="service-list">
+                <div class="service-row">
+                    <div class="service-num">01.</div>
+                    <div class="service-info">
+                        <h3>Современный портрет и Момент любви</h3>
+                        <p>Искренние прогулочные или домашние съёмки при мягком дневном свете без искусственных вспышек. Помощь с подбором образа, локации в Воронеже и естественным позированием.</p>
+                    </div>
+                    <button class="btn-accent" onclick="openBooking('Современная портретная съёмка')">Записаться</button>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-num">02.</div>
+                    <div class="service-info">
+                        <h3>Беременность, семейные и детские съёмки</h3>
+                        <p>Нежные кадры ожидания малыша, детские портреты и семейные прогулки на природе или в светлом интерьере у окна — в спокойном, комфортном ритме.</p>
+                    </div>
+                    <button class="btn-accent" onclick="openBooking('Фото беременности')">Записаться</button>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-num">03.</div>
+                    <div class="service-info">
+                        <h3>Крещение</h3>
+                        <p>Деликатный, бережный репортаж таинства крещения при естественном освещении храма, без вспышек и вмешательства в ход службы.</p>
+                    </div>
+                    <button class="btn-accent" onclick="openBooking('Крещение')">Записаться</button>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-num">04.</div>
+                    <div class="service-info">
+                        <h3>Тематическое ретро СССР и фото на плёнку</h3>
+                        <p>Стилизованные истории с советским реквизитом и винтажной атмосферой, а также съёмка на настоящую фотоплёнку с живым зерном и мягкими переходами света.</p>
+                    </div>
+                    <button class="btn-accent" onclick="openBooking('Тематическое ретро СССР')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Избранные кадры</div>
+                <h2>Портфолио</h2>
+            </div>
+
+            <div class="filter-tabs" id="portfolioFilters">
+                <button class="btn-luxe active" data-filter="all" onclick="filterGallery('all', this)">Все серии</button>
+                <button class="btn-luxe" data-filter="portrait" onclick="filterGallery('portrait', this)">Портреты</button>
+                <button class="btn-luxe" data-filter="lovestory" onclick="filterGallery('lovestory', this)">Момент любви</button>
+                <button class="btn-luxe" data-filter="maternity" onclick="filterGallery('maternity', this)">Беременность</button>
+                <button class="btn-luxe" data-filter="kids" onclick="filterGallery('kids', this)">Детское и семья</button>
+                <button class="btn-luxe" data-filter="baptism" onclick="filterGallery('baptism', this)">Крещение</button>
+                <button class="btn-luxe" data-filter="retro" onclick="filterGallery('retro', this)">Ретро СССР</button>
+                <button class="btn-luxe" data-filter="film" onclick="filterGallery('film', this)">На плёнку</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-cat="retro">
+                    <div class="gallery-thumb"><img src="photo1.jpg" alt="Назад в прошлое" onerror="tryNextExt(this, 'photo1')"></div>
+                    <h4>Назад в прошлое</h4>
+                    <span>Ретро СССР</span>
+                </div>
+                <div class="gallery-item" data-cat="portrait">
+                    <div class="gallery-thumb"><img src="photo2.jpg" alt="Золотой час" onerror="tryNextExt(this, 'photo2')"></div>
+                    <h4>Золотой час</h4>
+                    <span>Портрет</span>
+                </div>
+                <div class="gallery-item" data-cat="lovestory">
+                    <div class="gallery-thumb"><img src="photo3.jpg" alt="Двое в городе" onerror="tryNextExt(this, 'photo3')"></div>
+                    <h4>Двое в городе</h4>
+                    <span>Момент любви</span>
+                </div>
+                <div class="gallery-item" data-cat="maternity">
+                    <div class="gallery-thumb"><img src="photo4.jpg" alt="В ожидании чуда" onerror="tryNextExt(this, 'photo4')"></div>
+                    <h4>В ожидании чуда</h4>
+                    <span>Фото беременности</span>
+                </div>
+                <div class="gallery-item" data-cat="kids">
+                    <div class="gallery-thumb"><img src="photo5.jpg" alt="Искренний смех" onerror="tryNextExt(this, 'photo5')"></div>
+                    <h4>Искренний смех</h4>
+                    <span>Детское фото</span>
+                </div>
+                <div class="gallery-item" data-cat="baptism">
+                    <div class="gallery-thumb"><img src="photo6.jpg" alt="Таинство света" onerror="tryNextExt(this, 'photo6')"></div>
+                    <h4>Таинство света</h4>
+                    <span>Крещение</span>
+                </div>
+                <div class="gallery-item" data-cat="film">
+                    <div class="gallery-thumb"><img src="photo7.jpg" alt="Живое зерно" onerror="tryNextExt(this, 'photo7')"></div>
+                    <h4>Живое зерно</h4>
+                    <span>Фото на плёнку</span>
+                </div>
+                <div class="gallery-item" data-cat="kids">
+                    <div class="gallery-thumb"><img src="photo8.jpg" alt="Счастливы вместе" onerror="tryNextExt(this, 'photo8')"></div>
+                    <h4>Счастливы вместе</h4>
+                    <span>Семейная съёмка</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--border-dark); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
+        © 2026 Юлия Сыровая • Фотограф в Воронеже • Натуральный свет
+    </footer>
+
+    <audio id="sovietAudio" preload="auto"></audio>
+
+    <div class="modal-overlay" id="albumModal" onclick="if(event.target===this) closeAlbum()">
+        <div class="album-modal-box">
+            <button class="modal-close" onclick="closeAlbum()">✕</button>
+            <div class="hero-kicker" style="margin-bottom: 4px;">Домашний архив • Нажмите на снимок в руках</div>
+            <h3 style="font-family: 'Cormorant', Georgia, serif; font-size: 30px; font-weight: 300; font-style: italic;">Там, где хранятся воспоминания...</h3>
+            <div class="album-canvas-wrap">
+                <canvas id="albumCanvas" width="360" height="225"></canvas>
+                <div class="album-photo-spot" style="left: 41%; top: 18%; width: 22%; height: 50%;" onclick="goToPortfolioFromAlbum('all')">
+                    <span class="tag-pill">Открыть портфолио</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModal" onclick="if(event.target===this) closeBooking()">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeBooking()">✕</button>
+            <div class="hero-kicker" style="margin-bottom: 6px;">Воронеж • Естественный свет</div>
+            <h2 style="font-family: 'Cormorant', Georgia, serif; font-size: 32px; font-weight: 300;">Запись на съёмку</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">Снимаю на природе, у окна или в храме при мягком натуральном свете (без искусственных студийных вспышек).</p>
+            <form class="luxe-form" onsubmit="submitBooking(event)">
+                <input type="text" id="clientName" placeholder="Ваше имя" required>
+                <input type="text" id="clientContact" placeholder="Телефон, Telegram или VK" required>
+                <select id="shootType">
+                    <option value="Современная портретная съёмка">Современный портрет</option>
+                    <option value="Момент любви (Love Story)">Момент любви</option>
+                    <option value="Фото беременности">Фото беременности</option>
+                    <option value="Детская и семейная съёмка">Детская и семейная съёмка</option>
+                    <option value="Крещение">Крещение</option>
+                    <option value="Тематическое ретро СССР">Тематическое ретро СССР</option>
+                    <option value="Фото на плёнку">Фото на плёнку</option>
+                </select>
+                <textarea id="clientNote" rows="3" placeholder="Пожелания по дате, локации или идее съёмки..."></textarea>
+                <button type="submit" id="submitBtn" class="btn-accent" style="margin-top: 6px;">Отправить заявку</button>
+            </form>
+            <p id="formStatus" style="margin-top: 14px; font-size: 13px; color: var(--gold);"></p>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('sceneCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 360; offCanvas.height = 202;
+        const offCtx = offCanvas.getContext('2d');
+        offCtx.imageSmoothingEnabled = false;
+
+        let imageReady = false, tick = 0, lampOn = false;
+
+        function renderPhotoToBuffer(img) {
+            offCtx.clearRect(0, 0, 360, 202);
+            offCtx.drawImage(img, 0, 0, 360, 202);
+            offCtx.fillStyle = 'rgba(255, 185, 95, 0.14)';
+            offCtx.fillRect(0, 0, 360, 202);
+            imageReady = true;
+        }
+
+        const roomCandidates = ['room1.jpg', 'room1.png', 'room1.jpeg', 'room1.webp', 'room1.JPG'];
+        let rIdx = 0;
+        function loadRoomAuto() {
+            if (rIdx >= roomCandidates.length) return;
+            const img = new Image();
+            img.onload = () => renderPhotoToBuffer(img);
+            img.onerror = () => { rIdx++; loadRoomAuto(); };
+            img.src = roomCandidates[rIdx];
+        }
+        loadRoomAuto();
+
+        const albumCanvas = document.getElementById('albumCanvas');
+        const albumCtx = albumCanvas.getContext('2d');
+        albumCtx.imageSmoothingEnabled = false;
+
+        function renderAlbumToCanvas(img) {
+            albumCtx.clearRect(0, 0, 360, 225);
+            albumCtx.drawImage(img, 0, 0, 360, 225);
+            albumCtx.fillStyle = 'rgba(255, 195, 110, 0.14)';
+            albumCtx.fillRect(0, 0, 360, 225);
+        }
+
+        const albumCandidates = ['album.jpg', 'album.png', 'album.jpeg', 'album.webp', 'album.JPG'];
+        let aIdx = 0;
+        function loadAlbumAuto() {
+            if (aIdx >= albumCandidates.length) return;
+            const img = new Image();
+            img.onload = () => renderAlbumToCanvas(img);
+            img.onerror = () => { aIdx++; loadAlbumAuto(); };
+            img.src = albumCandidates[aIdx];
+        }
+        loadAlbumAuto();
+
+        function playPageRustle() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const actx = new AudioCtx();
+                const duration = 0.42;
+                const bufferSize = actx.sampleRate * duration;
+                const buffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    const env = Math.sin((i / bufferSize) * Math.PI);
+                    data[i] = (Math.random() * 2 - 1) * env * 0.28;
+                }
+                const noise = actx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = actx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(900, actx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(2200, actx.currentTime + duration);
+                filter.Q.value = 1.4;
+
+                noise.connect(filter);
+                filter.connect(actx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function openVintageAlbum() {
+            playPageRustle();
+            document.getElementById('albumModal').classList.add('open');
+            setStatus('Там, где хранятся воспоминания... Нажмите на снимок в руках, чтобы открыть портфолио.');
+        }
+
+        function closeAlbum() {
+            document.getElementById('albumModal').classList.remove('open');
+        }
+
+        function goToPortfolioFromAlbum(category) {
+            playPageRustle();
+            closeAlbum();
+            const targetBtn = document.querySelector(`#portfolioFilters .btn-luxe[data-filter="${category}"]`);
+            if (targetBtn) filterGallery(category, targetBtn);
+            document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+        }
+        function animateScene() {
+            tick += 0.035;
+            if (imageReady) {
+                ctx.drawImage(offCanvas, 0, 0);
+                ctx.fillStyle = 'rgba(255, 236, 175, 0.65)';
+                for (let i = 0; i < 18; i++) {
+                    const px = 185 + ((i * 19 + Math.floor(tick * 2.5)) % 140);
+                    const py = 35 + ((i * 13 + Math.floor(Math.sin(tick * 0.9 + i) * 7)) % 115);
+                    ctx.fillRect(px, py, 1, 1);
+                }
+            } else {
+                ctx.fillStyle = '#0c0c0c';
+                ctx.fillRect(0, 0, 360, 202);
+                ctx.fillStyle = '#c69c6d';
+                ctx.font = '10px Montserrat, sans-serif';
+                ctx.fillText('Положите фото комнаты room1.jpg в папку с сайтом', 45, 102);
+            }
+            requestAnimationFrame(animateScene);
+        }
+        animateScene();
+
+        function toggleLamp() {
+            lampOn = !lampOn;
+            document.getElementById('lampGlow').classList.toggle('on', lampOn);
+            document.getElementById('lampTag').textContent = lampOn ? 'Светильник • Выключить' : 'Светильник • Тёплый свет';
+            setStatus(lampOn ? 'Зажёгся мягкий янтарный свет — в комнате стало ещё уютнее.' : 'Светильник выключен.');
+        }
+
+        const trackNames = {
+            1: 'А. Вертинский — «Марлен»',
+            2: 'А. Вертинский — «Везде и всегда за тобою»'
+        };
+
+        const maxTracks = 20;
+        let currentTrack = 1;
+        let isPlaying = false;
+        let noteTimer = null;
+        const audio = document.getElementById('sovietAudio');
+
+        function spawnNote() {
+            const box = document.getElementById('bouquetBox');
+            const note = document.createElement('span');
+            note.className = 'note-particle';
+            note.textContent = Math.random() > 0.5 ? '♪' : '♫';
+            note.style.left = (25 + Math.random() * 50) + '%';
+            note.style.top = '0px';
+            box.appendChild(note);
+            setTimeout(() => note.remove(), 2400);
+        }
+
+        function playTrackNumber(num) {
+            const trackLabel = document.getElementById('trackInfo');
+            const tag = document.getElementById('musicTag');
+            const nextBtn = document.getElementById('nextTrackBtn');
+            const title = trackNames[num] || `Пластинка №${num}`;
+
+            audio.src = `song${num}.mp3`;
+            audio.play().then(() => {
+                isPlaying = true;
+                currentTrack = num;
+                trackLabel.textContent = title;
+                tag.textContent = 'Букет • Выключить музыку';
+                nextBtn.style.display = 'inline-block';
+                setStatus(`Сейчас играет: ${title}`);
+                if (!noteTimer) noteTimer = setInterval(spawnNote, 850);
+            }).catch(() => {
+                if (num > 1) {
+                    playTrackNumber(1);
+                } else {
+                    setStatus('Положите в папку с сайтом файлы song1.mp3 и song2.mp3.');
+                }
+            });
+        }
+
+        function toggleMusic() {
+            const trackLabel = document.getElementById('trackInfo');
+            const tag = document.getElementById('musicTag');
+            const nextBtn = document.getElementById('nextTrackBtn');
+
+            if (!isPlaying) {
+                playTrackNumber(currentTrack);
+            } else {
+                audio.pause();
+                isPlaying = false;
+                trackLabel.textContent = 'Музыка: пауза';
+                tag.textContent = 'Букет • Включить пластинку';
+                nextBtn.style.display = 'none';
+                setStatus('Пластинка поставлена на паузу.');
+                clearInterval(noteTimer);
+                noteTimer = null;
+            }
+        }
+
+        function nextTrack() {
+            const nextNum = currentTrack >= maxTracks ? 1 : currentTrack + 1;
+            playTrackNumber(nextNum);
+        }
+
+        audio.addEventListener('ended', () => {
+            nextTrack();
+        });
+
+        function tryNextExt(img, baseName) {
+            const exts = ['.jpeg', '.png', '.webp', '.JPG', '.JPEG'];
+            const step = parseInt(img.dataset.step || '0', 10);
+            if (step < exts.length) {
+                img.dataset.step = step + 1;
+                img.src = baseName + exts[step];
+            } else {
+                img.parentElement.innerHTML = `<span style="padding:12px; text-align:center;">Положите файл <strong>${baseName}.jpg</strong> в папку с сайтом</span>`;
+            }
+        }
+
+        function setStatus(text) { document.getElementById('statusText').textContent = text; }
+        function filterGallery(cat, btn) {
+            document.querySelectorAll('.filter-tabs .btn-luxe').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+            });
+        }
+        function openBooking(serviceName) {
+            if (serviceName) {
+                const select = document.getElementById('shootType');
+                for (let opt of select.options) {
+                    if (opt.value.includes(serviceName) || serviceName.includes(opt.value)) select.value = opt.value;
+                }
+            }
+            document.getElementById('bookingModal').classList.add('open');
+        }
+        function closeBooking() { document.getElementById('bookingModal').classList.remove('open'); }
+
+        // Сюда вставим ссылку вашего Google Apps Script на следующем шаге
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyqKf4b_Yx4SGsuavHt6SOnxGsiEQMScuDBFGMH9v9MdrcKtoETNIEumb-7N1WOxJ3-/exec';
+
+        async function submitBooking(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('formStatus');
+            const payload = {
+                name: document.getElementById('clientName').value,
+                contact: document.getElementById('clientContact').value,
+                service: document.getElementById('shootType').value,
+                note: document.getElementById('clientNote').value
+            };
+
+            if (!GOOGLE_SCRIPT_URL.startsWith('http')) {
+                status.textContent = `Спасибо, ${payload.name}! Заявка оформлена (осталось привязать ссылку Google Таблицы).`;
+                e.target.reset();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Отправляем...';
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                status.textContent = `Спасибо, ${payload.name}! Ваша заявка отправлена, я скоро свяжусь с вами.`;
+                e.target.reset();
+            } catch (err) {
+                status.textContent = 'Ошибка отправки. Попробуйте ещё раз.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Отправить заявку';
+            }
+        }
+    </script>
+</body>
+</html>
