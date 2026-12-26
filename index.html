@@ -110,13 +110,14 @@
         }
         canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
         .stage-vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.7); z-index: 4; }
-        .hotspot, .bouquet-zone, .lamp-zone, .album-photo-spot {
+        
+                .hotspot, .player-zone, .lamp-zone, .album-photo-spot {
             position: absolute; cursor: pointer; border: 1px solid transparent; transition: all 0.25s ease;
         }
         .hotspot { z-index: 6; }
-        .bouquet-zone { left: 15%; top: 56%; width: 17%; height: 28%; z-index: 8; }
-        .lamp-zone { left: 89%; top: 31%; width: 10%; height: 22%; z-index: 9; }
-        .hotspot:hover, .bouquet-zone:hover, .lamp-zone:hover, .album-photo-spot:hover {
+        .player-zone { left: 25%; top: 61%; width: 15%; height: 18%; z-index: 8; }
+        .lamp-zone { left: 93%; top: 30%; width: 7%; height: 22%; z-index: 9; }
+        .hotspot:hover, .player-zone:hover, .lamp-zone:hover, .album-photo-spot:hover {
             border-color: rgba(198, 156, 109, 0.85);
             background: radial-gradient(circle, rgba(198, 156, 109, 0.18) 0%, transparent 75%);
             box-shadow: 0 0 16px rgba(198, 156, 109, 0.35);
@@ -129,7 +130,8 @@
         }
         .tag-pill.tag-left { left: 8px; top: 12px; transform: none; }
         .tag-pill.tag-right { left: auto; right: 8px; top: -34px; transform: none; }
-        .hotspot:hover .tag-pill, .bouquet-zone:hover .tag-pill, .lamp-zone:hover .tag-pill, .album-photo-spot:hover .tag-pill { opacity: 1; }
+        .hotspot:hover .tag-pill, .player-zone:hover .tag-pill, .lamp-zone:hover .tag-pill, .album-photo-spot:hover .tag-pill { opacity: 1; }
+
         .lamp-glow {
             position: absolute; left: 68%; top: 8%; width: 34%; height: 75%;
             pointer-events: none; z-index: 5; opacity: 0; transition: opacity 0.45s ease;
@@ -258,28 +260,27 @@
                 <div class="stage-vignette"></div>
                 <div class="lamp-glow" id="lampGlow"></div>
 
-                <!-- Сервант слева -->
-                <div class="hotspot" style="left: 0%; top: 6%; width: 12%; height: 80%;" onclick="openVintageAlbum()">
-                    <span class="tag-pill tag-left">Сервант • Фотоальбом</span>
+                               <!-- Книжный шкаф с фотографиями и альбомами слева -->
+                <div class="hotspot" style="left: 9%; top: 17%; width: 16%; height: 66%;" onclick="openVintageAlbum()">
+                    <span class="tag-pill tag-left">Книжный шкаф • Фотоальбом</span>
                 </div>
-                <!-- Портрет в рамке -->
-                <div class="hotspot" style="left: 12%; top: 18%; width: 10%; height: 23%;" onclick="location.href='#about'">
-                    <span class="tag-pill">Портрет • Обо мне</span>
+                <!-- Картина на стене по центру -->
+                <div class="hotspot" style="left: 40%; top: 23%; width: 9%; height: 13%;" onclick="location.href='#about'">
+                    <span class="tag-pill">Картина • Обо мне</span>
                 </div>
-                <!-- Букет роз -->
-                <div class="bouquet-zone" id="bouquetBox" onclick="toggleMusic()">
-                    <span class="tag-pill" id="musicTag">Букет • Включить пластинку</span>
+                <!-- Виниловый проигрыватель на столе -->
+                <div class="player-zone" id="playerBox" onclick="toggleMusic()">
+                    <span class="tag-pill" id="musicTag">Проигрыватель • Включить пластинку</span>
                 </div>
-                
-                <!-- Светильник справа -->
+                <!-- Светильник у правого края -->
                 <div class="lamp-zone" onclick="toggleLamp()">
                     <span class="tag-pill tag-right" id="lampTag">Светильник • Тёплый свет</span>
                 </div>
-                <!-- Диван справа -->
-                <div class="hotspot" style="left: 76%; top: 64%; width: 24%; height: 36%;" onclick="openBooking('Тематическое ретро СССР')">
+                <!-- Диван со спящим котиком справа -->
+                <div class="hotspot" style="left: 79%; top: 55%; width: 21%; height: 45%;" onclick="openBooking('Тематическое ретро СССР')">
                     <span class="tag-pill tag-right">Диван • Записаться</span>
                 </div>
-            </div>
+
 
             <div class="stage-footer">
                 <span id="statusText">Нажмите на сервант слева, чтобы достать фотоальбом, или на букет цветов для музыки.</span>
@@ -611,7 +612,7 @@
         const audio = document.getElementById('sovietAudio');
 
         function spawnNote() {
-            const box = document.getElementById('bouquetBox');
+           const box = document.getElementById('playerBox');
             const note = document.createElement('span');
             note.className = 'note-particle';
             note.textContent = Math.random() > 0.5 ? '♪' : '♫';
