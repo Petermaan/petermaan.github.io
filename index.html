@@ -669,7 +669,8 @@
             }
         }
 
-        function setStatus(text) { document.getElementById('statusText').textContent = text; }
+       function setStatus(text) { const el = document.getElementById('statusText'); if (el) el.textContent = text; }
+
         function filterGallery(cat, btn) {
             document.querySelectorAll('.filter-tabs .btn-luxe').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
